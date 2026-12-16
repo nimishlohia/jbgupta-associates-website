@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071529"/>
+      <stop offset="55%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="240" r="175" fill="#14B8A6" fill-opacity="0.1"/>
+  <circle cx="400" cy="240" r="125" stroke="#38BDF8" stroke-opacity="0.3" stroke-dasharray="10 8" stroke-width="2"/>
+  <!-- AI Core Hexagon -->
+  <polygon points="400,125 495,180 495,290 400,345 305,290 305,180" fill="#0B1F3A" stroke="#C9963B" stroke-width="4"/>
+  <polygon points="400,160 465,197 465,273 400,310 335,273 335,197" fill="#0F766E" fill-opacity="0.35" stroke="#38BDF8" stroke-width="2"/>
+  <!-- Data Nodes -->
+  <path d="M180 140 L305 190 M170 325 L305 280 M620 140 L495 190 M630 325 L495 280" stroke="#38BDF8" stroke-width="2.5"/>
+  <rect x="95" y="108" width="120" height="56" rx="12" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="115" y="126" width="80" height="8" rx="4" fill="#0B1F3A"/>
+  <rect x="115" y="142" width="55" height="6" rx="3" fill="#0F766E"/>
+  <rect x="585" y="108" width="120" height="56" rx="12" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="605" y="126" width="80" height="8" rx="4" fill="#0B1F3A"/>
+  <rect x="605" y="142" width="60" height="6" rx="3" fill="#C9963B"/>
+  <rect x="95" y="305" width="120" height="56" rx="12" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="115" y="323" width="76" height="8" rx="4" fill="#0B1F3A"/>
+  <rect x="115" y="339" width="62" height="6" rx="3" fill="#38BDF8"/>
+  <rect x="585" y="305" width="120" height="56" rx="12" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="605" y="323" width="76" height="8" rx="4" fill="#0B1F3A"/>
+  <rect x="605" y="339" width="64" height="6" rx="3" fill="#0F766E"/>
+  <!-- Center Neural Spark -->
+  <circle cx="400" cy="235" r="24" fill="#C9963B"/>
+  <path d="M388 235 H412 M400 223 V247" stroke="#0B1F3A" stroke-width="4" stroke-linecap="round"/>
+</svg>

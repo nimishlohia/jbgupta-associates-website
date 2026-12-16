@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0B1F3A"/>
+  <circle cx="670" cy="100" r="130" fill="#C9963B" fill-opacity="0.14"/>
+  <!-- Classical Corporate Governance Pillars -->
+  <rect x="200" y="340" width="400" height="24" rx="6" fill="#C9963B"/>
+  <rect x="175" y="368" width="450" height="26" rx="6" fill="#0F766E"/>
+  <polygon points="400,82 615,165 185,165" fill="#FFFFFF" fill-opacity="0.96"/>
+  <rect x="205" y="165" width="390" height="22" rx="4" fill="#C9963B"/>
+  <rect x="235" y="187" width="42" height="153" rx="4" fill="#E2E8F0"/>
+  <rect x="328" y="187" width="42" height="153" rx="4" fill="#FFFFFF"/>
+  <rect x="430" y="187" width="42" height="153" rx="4" fill="#FFFFFF"/>
+  <rect x="523" y="187" width="42" height="153" rx="4" fill="#E2E8F0"/>
+  <!-- Compliance Stamp -->
+  <circle cx="595" cy="315" r="46" fill="#0F766E" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M576 315l12 12 26-26" stroke="#FDE68A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

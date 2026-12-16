@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- Glass Wall Frame -->
+  <rect x="40" y="35" width="720" height="310" rx="16" fill="#0B1F3A"/>
+  <path d="M280 35V345M520 35V345" stroke="#1E3A5F" stroke-width="3"/>
+  <circle cx="650" cy="120" r="70" fill="#0F766E" fill-opacity="0.3"/>
+  <!-- Collaborating Advisors Silhouettes & Laptops -->
+  <ellipse cx="400" cy="405" rx="310" ry="48" fill="#CBD5E1"/>
+  <rect x="170" y="330" width="460" height="56" rx="22" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Person Left -->
+  <circle cx="240" cy="185" r="34" fill="#FDE68A"/>
+  <path d="M192 295 C192 246 288 246 288 295 V330 H192 Z" fill="#0F766E"/>
+  <!-- Person Center -->
+  <circle cx="400" cy="165" r="38" fill="#E2E8F0"/>
+  <path d="M342 295 C342 238 458 238 458 295 V330 H342 Z" fill="#1E3A5F"/>
+  <!-- Person Right -->
+  <circle cx="560" cy="185" r="34" fill="#FDE68A"/>
+  <path d="M512 295 C512 246 608 246 608 295 V330 H512 Z" fill="#C9963B"/>
+  <!-- Laptop Center -->
+  <rect x="335" y="295" width="130" height="50" rx="6" fill="#0B1F3A"/>
+  <rect x="348" y="306" width="104" height="28" rx="3" fill="#38BDF8" fill-opacity="0.35"/>
+  <!-- Growth Accent Bar -->
+  <rect x="210" y="350" width="95" height="14" rx="7" fill="#0F766E"/>
+  <rect x="495" y="350" width="95" height="14" rx="7" fill="#C9963B"/>
+</svg>

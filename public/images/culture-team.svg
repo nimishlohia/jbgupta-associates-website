@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="55%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- Celebratory Confetti Accents -->
+  <circle cx="150" cy="95" r="10" fill="#C9963B"/>
+  <circle cx="670" cy="105" r="12" fill="#38BDF8"/>
+  <circle cx="240" cy="60" r="6" fill="#EAB308"/>
+  <circle cx="570" cy="70" r="8" fill="#14B8A6"/>
+  <rect x="115" y="160" width="14" height="14" rx="3" transform="rotate(20 115 160)" fill="#FDE68A"/>
+  <rect x="690" y="185" width="14" height="14" rx="3" transform="rotate(-15 690 185)" fill="#C9963B"/>
+  <!-- Team Circle Gathering -->
+  <rect x="145" y="120" width="510" height="270" rx="28" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.22"/>
+  <circle cx="260" cy="230" r="42" fill="#FDE68A"/>
+  <path d="M205 350 C205 294 315 294 315 350 V385 H205 Z" fill="#0F766E"/>
+  <circle cx="400" cy="205" r="48" fill="#FFFFFF"/>
+  <path d="M336 350 C336 286 464 286 464 350 V385 H336 Z" fill="#C9963B"/>
+  <circle cx="540" cy="230" r="42" fill="#E2E8F0"/>
+  <path d="M485 350 C485 294 595 294 595 350 V385 H485 Z" fill="#38BDF8"/>
+  <!-- Trophy Star Center -->
+  <circle cx="400" cy="118" r="28" fill="#C9963B"/>
+  <path d="M400 101 L405 112 L417 113 L408 121 L411 133 L400 127 L389 133 L392 121 L383 113 L395 112 Z" fill="#0B1F3A"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071529"/>
+      <stop offset="60%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#115E59"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- Subtle Cyber Grid -->
+  <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500" stroke="#38BDF8" stroke-opacity="0.08"/>
+  <!-- Network Links -->
+  <path d="M220 140 L400 250 L580 140 M220 360 L400 250 L580 360" stroke="#14B8A6" stroke-width="3" stroke-dasharray="8 6"/>
+  <!-- Central Security & Control Hub -->
+  <circle cx="400" cy="250" r="95" fill="#0F766E" fill-opacity="0.25" stroke="#14B8A6" stroke-width="2"/>
+  <circle cx="400" cy="250" r="68" fill="#0B1F3A" stroke="#C9963B" stroke-width="3"/>
+  <rect x="374" y="242" width="52" height="40" rx="8" fill="#C9963B"/>
+  <path d="M384 242v-12a16 16 0 0 1 32 0v12" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="400" cy="262" r="5" fill="#0B1F3A"/>
+  <!-- Satellite Nodes -->
+  <rect x="130" y="95" width="160" height="84" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="150" y="118" width="90" height="10" rx="5" fill="#0B1F3A"/>
+  <rect x="150" y="138" width="115" height="8" rx="4" fill="#0F766E"/>
+  <rect x="510" y="95" width="160" height="84" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="530" y="118" width="95" height="10" rx="5" fill="#0B1F3A"/>
+  <rect x="530" y="138" width="110" height="8" rx="4" fill="#C9963B"/>
+  <rect x="130" y="320" width="160" height="84" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="150" y="343" width="105" height="10" rx="5" fill="#0B1F3A"/>
+  <rect x="150" y="363" width="85" height="8" rx="4" fill="#38BDF8"/>
+  <rect x="510" y="320" width="160" height="84" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="530" y="343" width="90" height="10" rx="5" fill="#0B1F3A"/>
+  <rect x="530" y="363" width="115" height="8" rx="4" fill="#0F766E"/>
+</svg>

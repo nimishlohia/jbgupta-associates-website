@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1000" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="60%" stop-color="#133359"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="500" fill="url(#sky)"/>
+  <!-- Architectural Towers Background -->
+  <rect x="60" y="80" width="110" height="320" rx="6" fill="#FFFFFF" fill-opacity="0.06"/>
+  <rect x="195" y="40" width="130" height="360" rx="6" fill="#FFFFFF" fill-opacity="0.09"/>
+  <rect x="690" y="65" width="120" height="335" rx="6" fill="#FFFFFF" fill-opacity="0.08"/>
+  <rect x="830" y="100" width="110" height="300" rx="6" fill="#FFFFFF" fill-opacity="0.05"/>
+  <!-- Boardroom Glass Screen -->
+  <rect x="255" y="60" width="490" height="250" rx="18" fill="#FFFFFF" fill-opacity="0.96"/>
+  <rect x="290" y="92" width="190" height="16" rx="8" fill="#0B1F3A"/>
+  <rect x="290" y="122" width="120" height="10" rx="5" fill="#94A3B8"/>
+  <!-- Chart Bars inside Boardroom Screen -->
+  <rect x="295" y="218" width="42" height="58" rx="6" fill="#CBD5E1"/>
+  <rect x="355" y="196" width="42" height="80" rx="6" fill="#0F766E" fill-opacity="0.7"/>
+  <rect x="415" y="172" width="42" height="104" rx="6" fill="#0F766E"/>
+  <rect x="475" y="184" width="42" height="92" rx="6" fill="#0B1F3A"/>
+  <rect x="535" y="148" width="42" height="128" rx="6" fill="#C9963B"/>
+  <circle cx="660" cy="180" r="48" fill="#0F766E" fill-opacity="0.14"/>
+  <circle cx="660" cy="180" r="34" fill="#0B1F3A"/>
+  <path d="M647 180l9 9 18-19" stroke="#C9963B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Conference Table Foreground -->
+  <path d="M140 365 H860 L920 460 H80 Z" fill="#F8FAFC"/>
+  <rect x="330" y="392" width="340" height="16" rx="8" fill="#C9963B" fill-opacity="0.4"/>
+</svg>

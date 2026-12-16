@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Geometric wireframe pattern overlay for Hero */
+.hero-geometry-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(30deg, rgba(255, 255, 255, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.05) 87.5%, rgba(255, 255, 255, 0.05)),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.05) 87.5%, rgba(255, 255, 255, 0.05)),
+    linear-gradient(60deg, rgba(201, 150, 59, 0.08) 25%, transparent 25.5%, transparent 75%, rgba(201, 150, 59, 0.08) 75%, rgba(201, 150, 59, 0.08));
+  background-size: 48px 48px, 60px 104px, 60px 104px, 60px 104px;
+  background-position: 0 0, 0 0, 30px 52px, 0 0;
+}
+
+/* Cross-device glitch-free 3D Flip Card utilities (iPhone, iPad & Desktop) */
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.flip-face-front {
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: opacity 0.18s ease;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.flip-card-group.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+.flip-card-group.is-flipped .flip-face-front {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flip-card-group.is-flipped .flip-face-back {
+  opacity: 1;
+}
+
+/* Hover only on devices with fine pointer (mouse), avoiding stuck hover on mobile/iPad */
+@media (hover: hover) and (pointer: fine) {
+  .flip-card-group:hover .flip-card-inner {
+    transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
+  }
+  .flip-card-group:hover .flip-face-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .flip-card-group:hover .flip-face-back {
+    opacity: 1;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0f766e;
+}

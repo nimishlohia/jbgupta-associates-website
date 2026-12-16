@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- Overlapping Deal Entities (Merger Synergy Venn) -->
+  <circle cx="315" cy="230" r="125" fill="#0F766E" fill-opacity="0.5" stroke="#14B8A6" stroke-width="3"/>
+  <circle cx="485" cy="230" r="125" fill="#C9963B" fill-opacity="0.4" stroke="#EAB308" stroke-width="3"/>
+  <!-- Center Combined Valuation Pill -->
+  <rect x="330" y="190" width="140" height="80" rx="16" fill="#FFFFFF"/>
+  <rect x="355" y="214" width="90" height="12" rx="6" fill="#0B1F3A"/>
+  <rect x="368" y="238" width="64" height="10" rx="5" fill="#0F766E"/>
+  <!-- Bottom Deal Milestone Cards -->
+  <rect x="115" y="382" width="175" height="62" rx="12" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="137" y="402" width="95" height="8" rx="4" fill="#0B1F3A"/>
+  <rect x="137" y="418" width="125" height="8" rx="4" fill="#0F766E"/>
+  <rect x="312" y="382" width="175" height="62" rx="12" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="334" y="402" width="95" height="8" rx="4" fill="#0B1F3A"/>
+  <rect x="334" y="418" width="120" height="8" rx="4" fill="#C9963B"/>
+  <rect x="510" y="382" width="175" height="62" rx="12" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="532" y="402" width="95" height="8" rx="4" fill="#0B1F3A"/>
+  <rect x="532" y="418" width="125" height="8" rx="4" fill="#0F766E"/>
+</svg>

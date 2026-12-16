@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#071529"/>
+  <circle cx="640" cy="110" r="145" fill="#C9963B" fill-opacity="0.14"/>
+  <!-- Capital Stacks & Project Finance Card -->
+  <rect x="115" y="95" width="350" height="310" rx="22" fill="#FFFFFF"/>
+  <rect x="145" y="130" width="165" height="14" rx="7" fill="#0B1F3A"/>
+  <rect x="145" y="156" width="115" height="9" rx="4.5" fill="#64748B"/>
+  <rect x="145" y="198" width="290" height="44" rx="10" fill="#F1F5F9"/>
+  <rect x="165" y="216" width="130" height="8" rx="4" fill="#0B1F3A"/>
+  <rect x="355" y="213" width="60" height="14" rx="7" fill="#0F766E"/>
+  <rect x="145" y="256" width="290" height="44" rx="10" fill="#F1F5F9"/>
+  <rect x="165" y="274" width="145" height="8" rx="4" fill="#0B1F3A"/>
+  <rect x="355" y="271" width="60" height="14" rx="7" fill="#C9963B"/>
+  <rect x="145" y="320" width="290" height="52" rx="12" fill="#0F766E"/>
+  <rect x="215" y="341" width="150" height="10" rx="5" fill="#FFFFFF"/>
+  <!-- Gold Coin Stacks Right -->
+  <ellipse cx="595" cy="355" rx="70" ry="18" fill="#A67824"/>
+  <rect x="525" y="325" width="140" height="30" fill="#C9963B"/>
+  <ellipse cx="595" cy="325" rx="70" ry="18" fill="#EAB308"/>
+  <rect x="525" y="285" width="140" height="30" fill="#C9963B"/>
+  <ellipse cx="595" cy="285" rx="70" ry="18" fill="#EAB308"/>
+  <rect x="525" y="245" width="140" height="30" fill="#C9963B"/>
+  <ellipse cx="595" cy="245" rx="70" ry="18" fill="#FDE68A"/>
+  <circle cx="595" cy="175" r="42" fill="#0F766E" stroke="#FDE68A" stroke-width="3"/>
+  <path d="M582 162 H610 M582 174 H610 M590 162 C603 162 603 178 588 180 L608 196" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
