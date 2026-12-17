@@ -48,13 +48,6 @@ export function Footer() {
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a
-                href={FIRM.phoneHref}
-                className="flex items-center gap-2 text-slate-300 hover:text-brand-gold transition"
-              >
-                <Phone className="w-4 h-4 text-brand-gold shrink-0" />
-                <span>{FIRM.phoneDisplay}</span>
-              </a>
-              <a
                 href={FIRM.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -62,7 +55,14 @@ export function Footer() {
                 className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition font-medium"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                <span>WhatsApp ({FIRM.whatsappDisplay})</span>
+                <span>{FIRM.whatsappDisplay} (WhatsApp)</span>
+              </a>
+              <a
+                href={FIRM.phoneHref}
+                className="flex items-center gap-2 text-slate-300 hover:text-brand-gold transition"
+              >
+                <Phone className="w-4 h-4 text-brand-gold shrink-0" />
+                <span>{FIRM.phoneDisplay}</span>
               </a>
             </div>
           </div>

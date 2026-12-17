@@ -187,11 +187,6 @@ export function Navbar() {
           </p>
           <p className="break-all">{FIRM.email}</p>
           <p>
-            <a href={FIRM.phoneHref} className="hover:text-brand-gold transition">
-              {FIRM.phoneDisplay}
-            </a>
-          </p>
-          <p>
             <a
               href={FIRM.whatsappHref}
               target="_blank"
@@ -201,6 +196,11 @@ export function Navbar() {
               {FIRM.whatsappDisplay}
             </a>{' '}
             (WhatsApp)
+          </p>
+          <p>
+            <a href={FIRM.phoneHref} className="hover:text-brand-gold transition">
+              {FIRM.phoneDisplay}
+            </a>
           </p>
         </div>
       </aside>

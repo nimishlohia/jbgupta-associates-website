@@ -139,7 +139,7 @@ export const FAQS = [
   {
     question: 'Where is your office located and how can I schedule a consultation?',
     answer:
-      'Our office is located at Office No. 22, DDA Market, Defence Enclave, Delhi – 110092. You can call us on +91 8076057919, message us on WhatsApp (+91 7217886233), email jbguptaassociates@gmail.com, or submit an inquiry via our Contact Us page—we respond within 24 hours.',
+      'Our office is located at Office No. 22, DDA Market, Defence Enclave, Delhi – 110092. You can message us on WhatsApp (+91 7217886233), call us on +91 8076057919, email jbguptaassociates@gmail.com, or submit an inquiry via our Contact Us page—we respond within 24 hours.',
   },
   {
     question: 'Do you assist startups and new businesses with incorporation and registrations?',

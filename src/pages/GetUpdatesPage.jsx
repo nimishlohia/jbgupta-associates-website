@@ -93,8 +93,8 @@ export function GetUpdatesPage() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-emerald-200 text-xs font-semibold text-emerald-800 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>
-                {updatesState.source === 'fallback'
-                  ? 'Regulatory Reference Briefs'
+                {updatesState.source === 'unavailable'
+                  ? 'Live Official Feeds Unavailable Right Now'
                   : `Auto-Updated Daily • Last synced ${formattedLastRefresh || 'Today'} IST`}
               </span>
             </div>
@@ -170,6 +170,22 @@ export function GetUpdatesPage() {
                   <div className="h-4 w-1/2 bg-slate-200 rounded" />
                 </div>
               ))}
+            </div>
+          ) : updatesState.items.length === 0 ? (
+            <div className="text-center py-14 rounded-2xl border border-slate-200 bg-slate-50 space-y-3 px-4">
+              <p className="font-display text-lg font-bold text-brand-navy">
+                Unable to load live regulatory updates right now
+              </p>
+              <p className="text-sm text-slate-600 max-w-md mx-auto">
+                We only display verified articles directly from official Taxscan, Business Standard, RBI, SEBI &amp; TaxGuru feeds up to today&rsquo;s date. Please try refreshing.
+              </p>
+              <button
+                type="button"
+                onClick={() => loadUpdates(true)}
+                className="px-5 py-2.5 rounded-lg bg-brand-emerald text-white text-sm font-semibold hover:bg-brand-emeraldDark transition"
+              >
+                Retry Live Refresh
+              </button>
             </div>
           ) : filteredItems.length === 0 ? (
             <div className="text-center py-14 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">

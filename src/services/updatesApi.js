@@ -1,12 +1,24 @@
 import {
   buildArticleRecord,
-  FALLBACK_UPDATES,
   FEED_SOURCES,
+  isPublishedTillNow,
   mergeAndSortUpdates,
 } from '../utils/updatesParser';
 
-const CACHE_KEY = 'jbg_daily_updates_cache_v2';
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_KEY = 'jbg_daily_updates_cache_v3';
+const CACHE_TTL_MS = 10 * 60 * 1000;
+
+function sanitizeTillNowPayload(payload) {
+  const nowMs = Date.now();
+  const validItems = Array.isArray(payload?.items)
+    ? payload.items.filter((item) => item && isPublishedTillNow(item.publishedAt, nowMs))
+    : [];
+  return {
+    ...payload,
+    ok: validItems.length > 0,
+    items: validItems,
+  };
+}
 
 function readSessionCache() {
   try {
@@ -26,7 +38,7 @@ function readSessionCache() {
 
 function writeSessionCache(payload) {
   try {
-    if (payload?.source !== 'fallback' && Array.isArray(payload?.items) && payload.items.length > 0) {
+    if (payload?.source !== 'unavailable' && Array.isArray(payload?.items) && payload.items.length > 0) {
       sessionStorage.setItem(CACHE_KEY, JSON.stringify(payload));
     }
   } catch {
@@ -101,24 +113,33 @@ async function fetchViaBrowserRssBridge() {
 export async function fetchDailyUpdates({ forceRefresh = false } = {}) {
   if (!forceRefresh) {
     const cached = readSessionCache();
-    if (cached) return cached;
+    if (cached) {
+      const sanitized = sanitizeTillNowPayload(cached);
+      if (sanitized.items.length > 0) return sanitized;
+    }
   }
 
   try {
-    const serverPayload = await fetchViaServerEndpoint();
-    writeSessionCache(serverPayload);
-    return serverPayload;
+    const serverPayload = sanitizeTillNowPayload(await fetchViaServerEndpoint());
+    if (serverPayload.items.length > 0) {
+      writeSessionCache(serverPayload);
+      return serverPayload;
+    }
+    throw new Error('No current live updates');
   } catch {
     try {
-      const bridgePayload = await fetchViaBrowserRssBridge();
-      writeSessionCache(bridgePayload);
-      return bridgePayload;
+      const bridgePayload = sanitizeTillNowPayload(await fetchViaBrowserRssBridge());
+      if (bridgePayload.items.length > 0) {
+        writeSessionCache(bridgePayload);
+        return bridgePayload;
+      }
+      throw new Error('No current bridge updates');
     } catch {
       return {
-        ok: true,
-        source: 'fallback',
+        ok: false,
+        source: 'unavailable',
         updatedAt: new Date().toISOString(),
-        items: FALLBACK_UPDATES,
+        items: [],
       };
     }
   }

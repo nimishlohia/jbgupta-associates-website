@@ -82,65 +82,6 @@ export const FEED_SOURCES = [
   },
 ];
 
-export const FALLBACK_UPDATES = [
-  {
-    id: 'fallback-it-1',
-    publisher: 'JB Gupta Advisory',
-    category: 'Income Tax',
-    title: 'Quarterly Advance Tax & TDS Reconciliation Checklist for FY 2026-27',
-    shortSummary:
-      'Review estimated business profits, verify Form 26AS and AIS tax credits, and ensure timely quarterly advance tax installments to avoid interest under Sections 234B and 234C.',
-    summary:
-      'Review estimated business profits, verify Form 26AS and AIS tax credits, and ensure timely quarterly advance tax installments to avoid interest under Sections 234B and 234C. Cross-checking TDS deducted by clients against quarterly 26Q/24Q statements helps prevent last-minute mismatches during tax audit.',
-    link: 'https://www.incometax.gov.in',
-    source: 'JB Gupta Advisory Brief',
-    author: 'Direct Tax Desk',
-    publishedAt: new Date().toISOString(),
-  },
-  {
-    id: 'fallback-gst-1',
-    publisher: 'JB Gupta Advisory',
-    category: 'GST',
-    title: 'Monthly GSTR-2B Reconciliation & Rule 36(4) Input Tax Credit Controls',
-    shortSummary:
-      'Match vendor invoices against GSTR-2B prior to filing GSTR-3B so ineligible or unmatched Input Tax Credit is deferred cleanly without triggering DRC-01A/ASMT-10 notices.',
-    summary:
-      'Match vendor invoices against GSTR-2B prior to filing GSTR-3B so ineligible or unmatched Input Tax Credit is deferred cleanly without triggering DRC-01A/ASMT-10 notices. Reconcile credit notes and e-invoicing IRN status with supplier follow-ups before monthly cut-off dates.',
-    link: 'https://www.gst.gov.in',
-    source: 'JB Gupta Advisory Brief',
-    author: 'GST Practice Desk',
-    publishedAt: new Date(Date.now() - 3600 * 1000 * 6).toISOString(),
-  },
-  {
-    id: 'fallback-roc-1',
-    publisher: 'JB Gupta Advisory',
-    category: 'ROC & Company Law',
-    title: 'MCA V3 Compliance: Annual AOC-4, MGT-7 & MSME-1 Half-Yearly Filings',
-    shortSummary:
-      'Companies and LLPs should track statutory board minutes, director KYC DIR-3 updates, and MSME vendor overdue disclosures on the MCA V3 portal ahead of statutory deadlines.',
-    summary:
-      'Companies and LLPs should track statutory board minutes, director KYC DIR-3 updates, and MSME vendor overdue disclosures on the MCA V3 portal ahead of statutory deadlines to avoid daily additional filing fees.',
-    link: 'https://www.mca.gov.in',
-    source: 'JB Gupta Advisory Brief',
-    author: 'ROC Compliance Desk',
-    publishedAt: new Date(Date.now() - 3600 * 1000 * 14).toISOString(),
-  },
-  {
-    id: 'fallback-ca-1',
-    publisher: 'JB Gupta Advisory',
-    category: 'Audit & ICAI',
-    title: 'Accounting Software Audit Trail (Rule 11(g)) & Statutory Audit Readiness',
-    shortSummary:
-      'Verify that accounting software edit logs remained continuously enabled throughout the financial year with daily backups and clear user-access controls before year-end closure.',
-    summary:
-      'Verify that accounting software edit logs remained continuously enabled throughout the financial year with daily backups and clear user-access controls before year-end closure. Auditors report specifically on edit-log preservation under the Companies (Audit and Auditors) Rules.',
-    link: 'https://www.icai.org',
-    source: 'JB Gupta Advisory Brief',
-    author: 'Audit & Assurance Desk',
-    publishedAt: new Date(Date.now() - 3600 * 1000 * 24).toISOString(),
-  },
-];
-
 const NAMED_ENTITIES = {
   amp: '&',
   lt: '<',
@@ -238,14 +179,62 @@ function extractXmlTag(block, tagName) {
   return match ? match[1] : '';
 }
 
-function toSafeIsoDate(rawDate) {
-  const cleaned = decodeHtmlEntities(rawDate)
-    // Normalize SEBI style dates like "15 Dec, 2026 +0530" -> "15 Dec 2026 +0530"
-    .replace(/(\d{1,2}\s+[A-Za-z]{3,9}),\s*(\d{4})/, '$1 $2')
+const IST_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+export function getIstDateKey(value) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return IST_DATE_FORMATTER.format(date);
+}
+
+export function isPublishedTillNow(isoString, nowMs = Date.now()) {
+  const ms = Date.parse(isoString);
+  if (!Number.isFinite(ms)) return false;
+  // Exclude future-dated items (5 min clock skew buffer max, and never beyond today's IST date)
+  if (ms > nowMs + 5 * 60 * 1000) return false;
+  const itemDay = getIstDateKey(ms);
+  const todayDay = getIstDateKey(nowMs);
+  return Boolean(itemDay && todayDay && itemDay <= todayDay);
+}
+
+export function parseFeedPubDate(rawDate) {
+  let cleaned = decodeHtmlEntities(rawDate)
+    .replace(/<[^>]+>/g, '')
+    // Normalize SEBI style commas: "17 Dec, 2026 +0530" -> "17 Dec 2026 +0530"
+    .replace(/(\d{1,2}\s+[A-Za-z]{3,9}),\s*(\d{4})/g, '$1 $2')
+    .replace(/\bIST\b/gi, '+0530')
+    .replace(/\s+/g, ' ')
     .trim();
-  const parsed = Date.parse(cleaned);
-  if (Number.isNaN(parsed)) return new Date().toISOString();
-  return new Date(parsed).toISOString();
+
+  // Genuine RSS publication dates must contain a 4-digit year (e.g. 2026)
+  if (!cleaned || !/\b\d{4}\b/.test(cleaned)) return null;
+
+  // Date-only SEBI circulars like "17 Dec 2026 +0530" fail Date.parse unless a time is attached
+  const dateOnlyMatch = cleaned.match(
+    /^(?:[A-Za-z]{3},?\s+)?(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})(?:\s+([+-]\d{2}:?\d{2}|GMT|UTC|Z))?$/i
+  );
+  if (dateOnlyMatch) {
+    const tz = dateOnlyMatch[2] || '+0530';
+    cleaned = `${dateOnlyMatch[1]} 00:00:00 ${tz}`;
+  } else if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(?::\d{2})?$/.test(cleaned)) {
+    // Handles timezone-less "YYYY-MM-DD HH:MM:SS" strings cleanly
+    cleaned = `${cleaned.replace(' ', 'T')}+05:30`;
+  } else if (
+    /\b\d{1,2}:\d{2}(?::\d{2})?\b/.test(cleaned) &&
+    !/(?:GMT|UTC|Z|[+-]\d{2}:?\d{2})$/i.test(cleaned)
+  ) {
+    // Indian RSS feeds such as RBI omit timezone; interpret local clock as IST (+0530) instead of UTC
+    cleaned = `${cleaned} +0530`;
+  }
+
+  const parsedMs = Date.parse(cleaned);
+  if (Number.isNaN(parsedMs) || parsedMs < Date.UTC(2020, 0, 1)) return null;
+  return new Date(parsedMs).toISOString();
 }
 
 function isSafeHttpUrl(url) {
@@ -278,7 +267,8 @@ export function buildArticleRecord({
 
   const summaryText = truncateAtWord(summarySource, 520);
   const shortSummary = truncateAtWord(summaryText, 210);
-  const publishedAt = toSafeIsoDate(pubDate);
+  const publishedAt = parseFeedPubDate(pubDate);
+  if (!publishedAt || !isPublishedTillNow(publishedAt)) return null;
   const category = inferArticleCategory(cleanTitle, summaryText, sourceMeta);
 
   return {
@@ -324,16 +314,42 @@ export function parseRssFeedXml(xmlText, sourceMeta, perFeedLimit = 4) {
   return items;
 }
 
+function interleaveByPublisher(items, limit) {
+  const byPublisher = new Map();
+  for (const item of items) {
+    const pub = item.publisher || item.source;
+    if (!byPublisher.has(pub)) byPublisher.set(pub, []);
+    byPublisher.get(pub).push(item);
+  }
+
+  const interleaved = [];
+  const queues = Array.from(byPublisher.values());
+  let round = 0;
+  while (interleaved.length < limit) {
+    let addedInRound = false;
+    for (const queue of queues) {
+      if (round < queue.length && interleaved.length < limit) {
+        interleaved.push(queue[round]);
+        addedInRound = true;
+      }
+    }
+    if (!addedInRound) break;
+    round += 1;
+  }
+  return interleaved;
+}
+
 /**
- * Deduplicate, sort newest-first, and interleave top items across publishers
- * so one high-frequency publisher does not crowd out RBI, SEBI, Business Standard, or Taxscan.
+ * Keep only genuine updates published on or before today (IST), deduplicate,
+ * sort newest-first, and interleave today's items ahead of earlier dates.
  */
-export function mergeAndSortUpdates(batches, maxItems = 36) {
+export function mergeAndSortUpdates(batches, maxItems = 36, nowMs = Date.now()) {
   const seenKeys = new Set();
   const deduped = [];
 
   for (const list of batches) {
     for (const item of list || []) {
+      if (!item || !isPublishedTillNow(item.publishedAt, nowMs)) continue;
       const linkKey = item.link.toLowerCase();
       const titleKey = item.title.toLowerCase();
       if (seenKeys.has(linkKey) || seenKeys.has(titleKey)) continue;
@@ -345,30 +361,15 @@ export function mergeAndSortUpdates(batches, maxItems = 36) {
 
   deduped.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
-  // Round-robin across publishers while preserving chronological order within each publisher
-  const byPublisher = new Map();
-  for (const item of deduped) {
-    const pub = item.publisher || item.source;
-    if (!byPublisher.has(pub)) byPublisher.set(pub, []);
-    byPublisher.get(pub).push(item);
-  }
+  const todayKey = getIstDateKey(nowMs);
+  const todayItems = deduped.filter((item) => getIstDateKey(item.publishedAt) === todayKey);
+  const earlierItems = deduped.filter((item) => getIstDateKey(item.publishedAt) < todayKey);
 
-  const interleaved = [];
-  const queues = Array.from(byPublisher.values());
-  let round = 0;
-  while (interleaved.length < maxItems) {
-    let addedInRound = false;
-    for (const queue of queues) {
-      if (round < queue.length && interleaved.length < maxItems) {
-        interleaved.push(queue[round]);
-        addedInRound = true;
-      }
-    }
-    if (!addedInRound) break;
-    round += 1;
+  const combined = interleaveByPublisher(todayItems, maxItems);
+  if (combined.length < maxItems) {
+    combined.push(...interleaveByPublisher(earlierItems, maxItems - combined.length));
   }
-
-  return interleaved;
+  return combined.slice(0, maxItems);
 }
 
 /**
@@ -399,8 +400,8 @@ export async function fetchLiveUpdatesFromSources(perFeedLimit = 4) {
   const items = mergeAndSortUpdates(batches, 36);
   return {
     ok: items.length > 0,
-    source: items.length > 0 ? 'live_rss' : 'fallback',
+    source: items.length > 0 ? 'live_rss' : 'unavailable',
     updatedAt: new Date().toISOString(),
-    items: items.length > 0 ? items : FALLBACK_UPDATES,
+    items,
   };
 }

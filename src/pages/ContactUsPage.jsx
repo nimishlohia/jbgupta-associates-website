@@ -283,17 +283,17 @@ export function ContactUsPage() {
               <h4 className="font-display text-lg font-bold text-brand-navy">Call &amp; WhatsApp</h4>
               <p className="text-sm text-slate-600">{FIRM.hoursContact}</p>
               <div className="space-y-1.5 pt-1 text-sm font-semibold text-brand-emerald">
-                <a href={FIRM.phoneHref} className="block hover:underline">
-                  {FIRM.phoneDisplay}
-                </a>
                 <a
                   href={FIRM.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-emerald-700 hover:underline pt-1"
+                  className="inline-flex items-center gap-1.5 text-emerald-700 hover:underline"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
-                  <span>Chat on WhatsApp ({FIRM.whatsappDisplay})</span>
+                  <span>{FIRM.whatsappDisplay} (WhatsApp)</span>
+                </a>
+                <a href={FIRM.phoneHref} className="block hover:underline pt-0.5">
+                  {FIRM.phoneDisplay}
                 </a>
               </div>
             </div>

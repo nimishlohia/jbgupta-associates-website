@@ -10,7 +10,7 @@ export async function onRequestGet() {
     return Response.json(payload, {
       status: 200,
       headers: {
-        'Cache-Control': 'public, max-age=900, s-maxage=3600, stale-while-revalidate=3600',
+        'Cache-Control': 'public, max-age=300, s-maxage=900, stale-while-revalidate=900',
       },
     });
   } catch (err) {
