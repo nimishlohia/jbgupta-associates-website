@@ -2,10 +2,30 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const NAVBAR_OFFSET_PX = 84;
+const CANONICAL_ORIGIN = 'https://jbguptaassociates.com';
+
+function syncCanonicalHeadTags(pathname) {
+  const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '') || '/';
+  const canonicalUrl = `${CANONICAL_ORIGIN}${normalizedPath}`;
+
+  const canonicalLink = document.querySelector('link[rel="canonical"]');
+  if (canonicalLink) {
+    canonicalLink.setAttribute('href', canonicalUrl);
+  }
+
+  const ogUrlMeta = document.querySelector('meta[property="og:url"]');
+  if (ogUrlMeta) {
+    ogUrlMeta.setAttribute('content', canonicalUrl);
+  }
+}
 
 export function ScrollToTop() {
   const { pathname, hash, key } = useLocation();
   const prevStateRef = useRef({ pathname, key, initialized: false });
+
+  useEffect(() => {
+    syncCanonicalHeadTags(pathname);
+  }, [pathname]);
 
   useEffect(() => {
     const prev = prevStateRef.current;
